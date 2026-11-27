@@ -1,0 +1,1 @@
+Unmodified QRCode encoder files from qrcode-terminal 0.12.0, vendor/QRCode. Original encoder: Kazuhiko Arase (MIT). Node adaptation distributed by qrcode-terminal (Apache-2.0). Both notices are retained. Source: https://github.com/gtanner/qrcode-terminal/tree/v0.12.0/vendor/QRCode . QR Code is a registered trademark of DENSO WAVE INCORPORATED.
