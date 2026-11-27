@@ -1,0 +1,2 @@
+# Gate protocol
+The courier reserves an available bay on arrival. Deposit releases the courier and notifies the recipient's local inbox. A resident issues a short-lived pass. The gate consumes it exactly once and records pickup. An SQLite partial unique index protects each active bay and a transaction joins every handover transition with its receipt event. The process binds only to loopback. All actors, receipts and locker signals in the supplied station are simulated.
