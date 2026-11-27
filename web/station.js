@@ -3,6 +3,7 @@ const by=id=>document.getElementById(id);
 const make=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text||"",className:cls||""});
 const launch=location.hash.slice(1);
 if(/^[\w-]{42,46}$/.test(launch)){sessionStorage.setItem("r1-station",launch);history.replaceState(null,"","/");}
+window.addEventListener("hashchange",()=>{if(/^[\w-]{42,46}$/.test(location.hash.slice(1)))location.reload();});
 let model,pollBusy=false,passTimer;
 const labels={reserved:"Reserved",ready:"Ready for pickup",collected:"Collected",expired:"Reservation expired"};
 const when=t=>new Date(t*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});

@@ -1,0 +1,3 @@
+# Verification
+Run npm test. The suite checks actor and object boundaries, single-use pickup, time boundaries, capacity races, rollback, privacy of read models, data across a restart and the HTTP interface. Tests use fixed clocks and synthetic actors; they never wait five minutes. A separately installed ZBar decoder recovered the exact 44-character test pass from the generated matrix. A USB reader, physical locker, mobile camera, Windows host and real-world pilot were not tested.
+Visual checks used a running station with synthetic fixtures and Linux Qt WebEngine. Use the four role links in current target browsers before a pilot. A clean installation requires Node 24 and source files only.
