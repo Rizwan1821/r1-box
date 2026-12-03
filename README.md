@@ -2,7 +2,9 @@
 
 A courier at an apartment gate can reserve a bay, deposit a food order and leave. A resident sees the deposit, generates a five-minute pickup pass, and presents it at the gate. The operator records collection and releases the bay. The station measures courier handover time separately from time spent waiting for the resident.
 
-![Gate operations with synthetic deliveries](screenshots/gate.png)
+![Gate receipt and handover timeline after a completed synthetic pickup](screenshots/gate.png)
+
+The capture follows one order from courier arrival through simulated deposit to a redeemed pickup pass. The pass is omitted from the captures. The [courier view](screenshots/courier.png) shows where courier time stops, and the [resident view](screenshots/resident.png) shows the collected order.
 
 ### Start on an existing computer
 
