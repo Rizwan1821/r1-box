@@ -46,15 +46,22 @@ function controls() {
     area.append(form("Verify pickup",[input("Scan or paste the resident's pass",pass)],"Confirm pickup",()=>update("pickup",{pass:pass.value.trim()},v=>"Pickup recorded for "+bay(v.bay)+". Receipt "+v.receipt)));
   }
 }
-function showPass(p,id){
+function clearPass(){
   clearTimeout(passTimer);
-  const area=by("pass");area.textContent="";area.dataset.order=id;
+  passTimer=undefined;
+  const area=by("pass");
+  area.textContent="";
+  delete area.dataset.order;
+}
+function showPass(p,id){
+  clearPass();
+  const area=by("pass");area.dataset.order=id;
   const canvas=make("canvas"),quiet=4,unit=6;canvas.width=canvas.height=(p.matrix.length+2*quiet)*unit;
   canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Expiring pickup QR. The same pass appears below.");
   const ctx=canvas.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#111";
   p.matrix.forEach((r,y)=>r.forEach((on,x)=>{if(on)ctx.fillRect((x+quiet)*unit,(y+quiet)*unit,unit,unit);}));
-  area.append(make("h2","Pickup pass"),canvas,make("p",p.pass,"plainpass"),make("p","Valid until "+when(p.expires)+". Show only at the gate."),button("Hide pass",()=>{area.textContent="";}));
-  passTimer=setTimeout(()=>{area.textContent="Pickup pass expired. Request a fresh pass.";},Math.max(0,p.expires*1000-Date.now()));
+  area.append(make("h2","Pickup pass"),canvas,make("p",p.pass,"plainpass"),make("p","Valid until "+when(p.expires)+". Show only at the gate."),button("Hide pass",clearPass));
+  passTimer=setTimeout(()=>{passTimer=undefined;area.textContent="Pickup pass expired. Request a fresh pass.";},Math.max(0,p.expires*1000-Date.now()));
 }
 function render() {
   const role=model.actor.role,capacity=by("capacity"),feed=by("feed");
@@ -87,7 +94,7 @@ function render() {
     for(const ev of r.events)list.append(make("li",when(ev.at)+" · "+ev.kind+" · "+ev.actor));log.append(list);item.append(log);feed.append(item);
   }
   const shown=by("pass");
-  if(shown.textContent && shown.dataset.order && !model.rows.some(r=>r.id===Number(shown.dataset.order)&&r.status==="ready"))shown.textContent="";
+  if(shown.textContent && shown.dataset.order && !model.rows.some(r=>r.id===Number(shown.dataset.order)&&r.status==="ready"))clearPass();
 }
 async function refresh(){const first=!model;model=await api("station");if(first)controls();render();}
 by("refresh").onclick=()=>refresh().catch(e=>note(e.message));
